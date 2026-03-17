@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .clock {
+            text-align: center;
+        }
+        .time-zone {
+            margin: 10px;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="clock">
+        <div class="time-zone" id="brt">São Paulo (BRT): --:--:--</div>
+        <div class="time-zone" id="gmt">London (GMT): --:--:--</div>
+        <div class="time-zone" id="est">New York (EST): --:--:--</div>
+        <div class="time-zone" id="jst">Tokyo (JST): --:--:--</div>
+        <div class="time-zone" id="aedt">Sydney (AEDT): --:--:--</div>
+    </div>
+    <script>
+        function updateClock() {
+            const options = { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById('brt').innerText = 'São Paulo (BRT): ' + new Date().toLocaleTimeString('pt-BR', options);
+
+            options.timeZone = 'Europe/London';
+            document.getElementById('gmt').innerText = 'London (GMT): ' + new Date().toLocaleTimeString('en-GB', options);
+
+            options.timeZone = 'America/New_York';
+            document.getElementById('est').innerText = 'New York (EST): ' + new Date().toLocaleTimeString('en-US', options);
+
+            options.timeZone = 'Asia/Tokyo';
+            document.getElementById('jst').innerText = 'Tokyo (JST): ' + new Date().toLocaleTimeString('ja-JP', options);
+
+            options.timeZone = 'Australia/Sydney';
+            document.getElementById('aedt').innerText = 'Sydney (AEDT): ' + new Date().toLocaleTimeString('en-AU', options);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
